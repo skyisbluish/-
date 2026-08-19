@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>직업백과 & 영문 이력서 프로젝트 | High School English</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Noto Sans KR & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for Completion Effects -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sky: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bae6fd;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+        /* Custom Wave Pattern Header */
+        .sky-gradient-bg {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #f0f9ff 100%);
+        }
+        .active-tab {
+            border-bottom: 3px solid #0284c7;
+            color: #0284c7;
+            font-weight: 700;
+        }
+        .filter-btn-selected {
+            background-color: #e0f2fe;
+            border-color: #0284c7;
+            color: #0369a1;
+        }
+    </style>
+</head>
+<body class="text-slate-800 bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- Top Global Header -->
+    <header class="bg-white border-b border-sky-100 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Title Area -->
+                <div class="flex items-center space-x-3">
+                    <div class="flex items-center space-x-1 cursor-pointer" onclick="resetAllFilters()">
+                        <span class="text-2xl font-black text-sky-600 tracking-tight">Career</span>
+                        <span class="text-2xl font-bold text-slate-700">Net</span>
+                        <span class="ml-2 text-xs font-semibold px-2 py-0.5 bg-sky-100 text-sky-700 rounded-full">영어수업용</span>
+                    </div>
+                    <div class="hidden md:flex items-center space-x-4 border-l border-slate-200 pl-4 text-xs font-medium text-slate-500">
+                        <span>진로심리검사</span>
+                        <span>진로상담</span>
+                        <span class="text-sky-600 font-bold border-b-2 border-sky-500 pb-0.5">직업백과</span>
+                        <span>학과정보</span>
+                        <span>진로동영상</span>
+                    </div>
+                </div>
+
+                <!-- Right Quick Nav & Teacher Badge -->
+                <div class="flex items-center space-x-3">
+                    <div class="hidden lg:flex items-center text-xs bg-sky-50 text-sky-800 border border-sky-200 px-3 py-1.5 rounded-full">
+                        <i class="fa-solid fa-graduation-cap text-sky-500 mr-1.5"></i>
+                        <span>High School English: <b>Resume & Email Project</b></span>
+                    </div>
+                    <button onclick="toggleMyBucketModal()" class="relative bg-sky-50 hover:bg-sky-100 text-sky-700 text-sm font-medium px-3 py-1.5 rounded-lg border border-sky-200 transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-bookmark"></i>
+                        <span>관심 직업</span>
+                        <span id="bookmark-count" class="bg-sky-600 text-white text-xs font-bold px-1.5 py-0.2 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner with Sky Blue Vibe -->
+    <section class="sky-gradient-bg py-8 border-b border-sky-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-xs font-semibold text-sky-700 mb-1">
+                        <i class="fa-solid fa-house"></i>
+                        <span>홈</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        <span>직업정보</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        <span class="text-sky-900 font-bold">직업백과 (Resume Project)</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight">
+                        직업백과 <span class="text-sky-600 text-2xl font-bold ml-1">& 영문 이력서 탐색기</span>
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-1">
+                        총 <strong class="text-sky-700 font-bold">552개</strong>의 직업을 탐색하고, 관심 직업의 영문 이력서(Resume) 및 이메일 작성 샘플을 확인해보세요!
+                    </p>
+                </div>
+
+                <!-- Quick Help Pill -->
+                <div class="bg-white/80 backdrop-blur border border-sky-200 p-3 rounded-xl shadow-sm text-xs text-slate-600 max-w-sm">
+                    <div class="font-bold text-sky-800 mb-1 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-info text-sky-500"></i> 영어 수업 이용 안내
+                    </div>
+                    1. 직업 검색 및 필터링 후 직업을 선택하세요.<br>
+                    2. <b>[영어 이력서/이메일 작성하기]</b> 버튼을 눌러 양식을 확인합니다.<br>
+                    3. 나만의 영문 Resume와 Email을 수정 작성 후 제출/복사하세요!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- Search Box Console (Matching Image 1) -->
+        <div class="bg-white rounded-2xl border border-sky-100 shadow-md p-4 sm:p-6 mb-6">
+            <div class="flex flex-col lg:flex-row items-center gap-3">
+                <!-- Search Scope Select -->
+                <select id="search-scope" class="w-full lg:w-32 bg-slate-50 border border-slate-300 text-slate-700 text-sm rounded-xl px-3 py-3 focus:ring-2 focus:ring-sky-400 focus:outline-none">
+                    <option value="all">전체</option>
+                    <option value="name">직업명</option>
+                    <option value="eng">영문직무명</option>
+                    <option value="desc">직무설명</option>
+                </select>
+
+                <!-- Main Input Area -->
+                <div class="relative w-full flex-grow">
+                    <input type="text" id="search-keyword" placeholder="검색어를 입력해 주시기 바랍니다. (예: 인공지능, 디자이너, AI, Doctor)"
+                        class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl pl-4 pr-12 py-3 focus:bg-white focus:ring-2 focus:ring-sky-400 focus:outline-none transition"
+                        onkeyup="if(event.key==='Enter') executeSearch()">
+                    <button onclick="executeSearch()" class="absolute right-1.5 top-1.5 bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg transition">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 w-full lg:w-auto">
+                    <button onclick="toggleDetailSearch()" id="detail-search-toggle-btn"
+                        class="flex-1 lg:flex-none flex items-center justify-center gap-1 bg-white hover:bg-sky-50 border border-sky-300 text-sky-700 font-semibold px-4 py-3 rounded-xl transition text-sm">
+                        <span>상세검색</span>
+                        <i id="detail-toggle-icon" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <button onclick="setBestFilter()" class="flex-1 lg:flex-none flex items-center justify-center gap-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 font-bold px-4 py-3 rounded-xl transition text-sm">
+                        <i class="fa-solid fa-star text-amber-500"></i>
+                        <span>인기직업 BEST</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Detailed Search Multi-Tab Panel (Hidden by default) -->
+            <div id="detail-search-panel" class="hidden mt-6 pt-6 border-t border-sky-100">
+                
+                <!-- Category Tab Menu (Images 2-5) -->
+                <div class="flex flex-wrap border-b border-slate-200 mb-6 bg-slate-50/80 rounded-xl p-1 gap-1">
+                    <button onclick="switchDetailTab('theme')" id="tab-theme" class="detail-tab-btn flex-1 py-2.5 px-3 text-xs sm:text-sm font-bold text-center rounded-lg transition active-tab">
+                        테마별 검색
+                    </button>
+                    <button onclick="switchDetailTab('aptitude')" id="tab-aptitude" class="detail-tab-btn flex-1 py-2.5 px-3 text-xs sm:text-sm font-bold text-center rounded-lg text-slate-500 hover:text-slate-800 transition">
+                        적성유형별 검색
+                    </button>
+                    <button onclick="switchDetailTab('condition')" id="tab-condition" class="detail-tab-btn flex-1 py-2.5 px-3 text-xs sm:text-sm font-bold text-center rounded-lg text-slate-500 hover:text-slate-800 transition">
+                        조건별 검색
+                    </button>
+                    <button onclick="switchDetailTab('category')" id="tab-category" class="detail-tab-btn flex-1 py-2.5 px-3 text-xs sm:text-sm font-bold text-center rounded-lg text-slate-500 hover:text-slate-800 transition">
+                        직업 분류별 검색
+                    </button>
+                </div>
+
+                <!-- Tab Content 1: 테마별 검색 (Image 2) -->
+                <div id="content-theme" class="detail-content-panel">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">직업별 테마</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-10 gap-3 text-center">
+                        <div onclick="toggleThemeFilter('AI/로봇')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">AI/로봇</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('IT/SW')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">IT/SW</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('게임')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-gamepad"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">게임</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('공학')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-atom"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">공학</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('교육')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">교육</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('금융')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-piggy-bank"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">금융</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('동물')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-cat"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">동물</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('디자인')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">디자인</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('미용/패션')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-scissors"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">미용/패션</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('방송')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-tower-broadcast"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">방송</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('법/수사')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">법/수사</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('사회복지')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-hands-holding-child"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">사회복지</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('스포츠')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-basketball"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">스포츠</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('여행')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-plane"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">여행</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('영화/드라마')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-film"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">영화/드라마</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('우주/항공')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-shuttle-space"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">우주/항공</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('음식')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">음식</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('음악')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">음악</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('의료/바이오')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-dna"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">의료/바이오</span>
+                        </div>
+                        <div onclick="toggleThemeFilter('환경/생태')" class="theme-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">환경/생태</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 2: 적성유형별 검색 (Image 3) -->
+                <div id="content-aptitude" class="detail-content-panel hidden">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">적성 유형별 선택</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 text-center">
+                        <div onclick="toggleAptitudeFilter('신체·운동능력')" class="aptitude-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-person-swimming"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">신체·운동능력</span>
+                        </div>
+                        <div onclick="toggleAptitudeFilter('손재능')" class="aptitude-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">손재능</span>
+                        </div>
+                        <div onclick="toggleAptitudeFilter('공간지각력')" class="aptitude-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-cubes"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">공간지각력</span>
+                        </div>
+                        <div onclick="toggleAptitudeFilter('음악능력')" class="aptitude-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">음악능력</span>
+                        </div>
+                        <div onclick="toggleAptitudeFilter('창의력')" class="aptitude-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-regular fa-lightbulb"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">창의력</span>
+                        </div>
+                        <div onclick="toggleAptitudeFilter('언어능력')" class="aptitude-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-book-bookmark"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">언어능력</span>
+                        </div>
+                        <div onclick="toggleAptitudeFilter('수리·논리력')" class="aptitude-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">수리·논리력</span>
+                        </div>
+                        <div onclick="toggleAptitudeFilter('자기성찰능력')" class="aptitude-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">자기성찰능력</span>
+                        </div>
+                        <div onclick="toggleAptitudeFilter('대인관계능력')" class="aptitude-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">대인관계능력</span>
+                        </div>
+                        <div onclick="toggleAptitudeFilter('자연친화력')" class="aptitude-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-mountain-sun"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">자연친화력</span>
+                        </div>
+                        <div onclick="toggleAptitudeFilter('예술시각능력')" class="aptitude-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-palette"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">예술시각능력</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 3: 조건별 검색 (Image 4) -->
+                <div id="content-condition" class="detail-content-panel hidden">
+                    <div class="space-y-4">
+                        <!-- Salary Condition -->
+                        <div>
+                            <div class="text-xs font-bold text-slate-700 mb-2">
+                                <span>평균연봉</span>
+                                <span class="text-slate-400 font-normal ml-1">일의 대가로 1년 동안 받는 임금이나 봉급의 합계</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-5 border border-slate-200 rounded-xl overflow-hidden divide-x divide-slate-200 text-xs">
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="salary" value="all" checked onchange="updateConditionFilter()"> 전체
+                                </label>
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="salary" value="3000미만" onchange="updateConditionFilter()"> 3천만원 미만
+                                </label>
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="salary" value="3000이상" onchange="updateConditionFilter()"> 3천만원 이상
+                                </label>
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="salary" value="4000이상" onchange="updateConditionFilter()"> 4천만원 이상
+                                </label>
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="salary" value="5000이상" onchange="updateConditionFilter()"> 5천만원 이상
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Work-Life Balance Condition -->
+                        <div>
+                            <div class="text-xs font-bold text-slate-700 mb-2">
+                                <span>일가정균형</span>
+                                <span class="text-slate-400 font-normal ml-1">일과 가정 생활을 함께하기 쉬운 정도</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-5 border border-slate-200 rounded-xl overflow-hidden divide-x divide-slate-200 text-xs">
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="wlb" value="all" checked onchange="updateConditionFilter()"> 전체
+                                </label>
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="wlb" value="보통미만" onchange="updateConditionFilter()"> 보통 미만
+                                </label>
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="wlb" value="보통이상" onchange="updateConditionFilter()"> 보통 이상
+                                </label>
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="wlb" value="좋음" onchange="updateConditionFilter()"> 좋음
+                                </label>
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="wlb" value="매우좋음" onchange="updateConditionFilter()"> 매우 좋음
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Social Contribution Condition -->
+                        <div>
+                            <div class="text-xs font-bold text-slate-700 mb-2">
+                                <span>사회공헌</span>
+                                <span class="text-slate-400 font-normal ml-1">이 직업이 우리 사회에 공헌하는 정도</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-5 border border-slate-200 rounded-xl overflow-hidden divide-x divide-slate-200 text-xs">
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="social" value="all" checked onchange="updateConditionFilter()"> 전체
+                                </label>
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="social" value="보통미만" onchange="updateConditionFilter()"> 보통 미만
+                                </label>
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="social" value="보통이상" onchange="updateConditionFilter()"> 보통 이상
+                                </label>
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="social" value="좋음" onchange="updateConditionFilter()"> 좋음
+                                </label>
+                                <label class="p-2.5 text-center cursor-pointer hover:bg-sky-50 transition flex items-center justify-center gap-1.5">
+                                    <input type="radio" name="social" value="매우좋음" onchange="updateConditionFilter()"> 매우 좋음
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 4: 직업 분류별 검색 (Image 5) -->
+                <div id="content-category" class="detail-content-panel hidden">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">직업 표준 대분류</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-center">
+                        <div onclick="toggleCategoryFilter('경영·사무')" class="category-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">경영·사무·금융·보험직</span>
+                        </div>
+                        <div onclick="toggleCategoryFilter('연구직·공학')" class="category-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-flask"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">연구직 및 공학 기술직</span>
+                        </div>
+                        <div onclick="toggleCategoryFilter('교육·법률')" class="category-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">교육·법률·사회복지·경찰</span>
+                        </div>
+                        <div onclick="toggleCategoryFilter('보건·의료')" class="category-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-hospital"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">보건·의료직</span>
+                        </div>
+                        <div onclick="toggleCategoryFilter('예술·디자인')" class="category-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-paint-roller"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">예술·디자인·방송·스포츠직</span>
+                        </div>
+                        <div onclick="toggleCategoryFilter('미용·숙박')" class="category-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">미용·여행·숙박·음식·청소직</span>
+                        </div>
+                        <div onclick="toggleCategoryFilter('영업·판매')" class="category-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">영업·판매·운전·운송직</span>
+                        </div>
+                        <div onclick="toggleCategoryFilter('건설·채굴')" class="category-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-helmet-safety"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">건설·채굴직</span>
+                        </div>
+                        <div onclick="toggleCategoryFilter('설치·정비')" class="category-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-wrench"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">설치·정비·생산직</span>
+                        </div>
+                        <div onclick="toggleCategoryFilter('농림어업')" class="category-chip border border-slate-200 hover:border-sky-400 p-3 rounded-2xl cursor-pointer transition flex flex-col items-center gap-2 group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 group-hover:bg-sky-100 flex items-center justify-center text-slate-600 group-hover:text-sky-600 text-lg transition">
+                                <i class="fa-solid fa-wheat-awn"></i>
+                            </div>
+                            <span class="text-xs font-medium text-slate-700">농림어업직</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Filter Action Controls (Images 2-5) -->
+                <div class="mt-6 flex items-center justify-center gap-3 border-t border-slate-100 pt-4">
+                    <button onclick="resetAllFilters()" class="bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold px-6 py-2.5 rounded-xl border border-sky-300 transition text-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>초기화</span>
+                    </button>
+                    <button onclick="executeSearch()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-8 py-2.5 rounded-xl transition text-sm flex items-center gap-1.5 shadow-md shadow-sky-200">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>검색 적용</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Meta Bar & Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div class="text-sm text-slate-700">
+                검색 결과 <span id="total-jobs-count" class="font-black text-sky-600 text-base">552</span>개
+                <span id="active-filter-badge" class="ml-2 text-xs text-sky-700 font-medium bg-sky-100 px-2 py-0.5 rounded-md hidden">
+                    필터 적용됨
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                <!-- Items Per Page -->
+                <div class="flex items-center gap-1.5">
+                    <span class="text-slate-500 font-medium">목록 개수</span>
+                    <select id="items-per-page" onchange="changeItemsPerPage()" class="bg-white border border-slate-300 text-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-sky-500">
+                        <option value="9" selected>9개</option>
+                        <option value="12">12개</option>
+                        <option value="24">24개</option>
+                        <option value="50">50개</option>
+                    </select>
+                </div>
+
+                <!-- Sort Order -->
+                <div class="flex items-center gap-1.5 border-l border-slate-200 pl-3">
+                    <span class="text-slate-500 font-medium">정렬기준</span>
+                    <select id="sort-order" onchange="applySorting()" class="bg-white border border-slate-300 text-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-sky-500">
+                        <option value="latest">최신순</option>
+                        <option value="views">조회수순</option>
+                        <option value="likes">추천순</option>
+                        <option value="salary">연봉순</option>
+                    </select>
+                </div>
+
+                <!-- View Mode Toggle -->
+                <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden bg-white">
+                    <button onclick="setViewMode('grid')" id="view-btn-grid" class="p-1.5 px-2 bg-sky-100 text-sky-700 font-bold transition">
+                        <i class="fa-solid fa-border-all"></i>
+                    </button>
+                    <button onclick="setViewMode('list')" id="view-btn-list" class="p-1.5 px-2 text-slate-400 hover:text-slate-700 transition">
+                        <i class="fa-solid fa-list"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Cards Grid Container (Exact visual match with Image 1) -->
+        <div id="job-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamic Job Cards populated via JavaScript -->
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="mt-8 flex items-center justify-center gap-2 text-sm" id="pagination-wrapper">
+            <!-- Pagination items generated dynamically -->
+        </div>
+    </main>
+
+    <!-- Interactive English Resume & Email Builder Modal -->
+    <div id="resume-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full my-auto border border-sky-200 overflow-hidden flex flex-col max-h-[90vh]">
+            
+            <!-- Modal Header -->
+            <div class="sky-gradient-bg px-6 py-4 border-b border-sky-200 flex items-center justify-between sticky top-0 z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-lg shadow-sm">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-sky-700 uppercase tracking-wide">High School English Class</span>
+                            <span class="text-[11px] bg-white text-sky-800 px-2 py-0.5 rounded-md font-bold shadow-xs">Step 2: Resume & Email</span>
+                        </div>
+                        <h3 id="modal-job-title" class="text-xl font-black text-slate-800">지능형 로봇개발자 (AI Robotics Engineer)</h3>
+                    </div>
+                </div>
+                <button onclick="closeResumeModal()" class="w-8 h-8 rounded-full bg-white/80 hover:bg-white text-slate-500 hover:text-slate-800 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content Body -->
+            <div class="p-6 overflow-y-auto custom-scrollbar space-y-6">
+                
+                <!-- Job English Brief & Keywords -->
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs font-bold text-sky-800 uppercase tracking-wider mb-1">Target English Job Title</div>
+                        <div id="modal-job-eng" class="text-lg font-bold text-sky-900">AI & Robotics Algorithm Engineer</div>
+                        <p id="modal-job-desc-eng" class="text-xs text-slate-600 mt-1">Develops AI algorithms enabling robots to think and decide similarly to humans.</p>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-sky-200 sm:max-w-xs w-full">
+                        <div class="text-[11px] font-bold text-slate-500 uppercase mb-1">Key Action Verbs (추천 핵심동사)</div>
+                        <div id="modal-key-verbs" class="flex flex-wrap gap-1 text-xs">
+                            <span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded">Develop</span>
+                            <span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded">Design</span>
+                            <span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded">Analyze</span>
+                            <span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded">Optimize</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs for Sample & Interactive Builder -->
+                <div class="flex border-b border-slate-200">
+                    <button onclick="switchModalTab('editor')" id="mtab-editor" class="modal-tab-btn px-4 py-2.5 text-sm font-bold border-b-2 border-sky-600 text-sky-600 transition">
+                        <i class="fa-solid fa-pen-to-square mr-1.5"></i>나만의 영문 이력서/이메일 작성 (Interactive)
+                    </button>
+                    <button onclick="switchModalTab('sample-resume')" id="mtab-sample-resume" class="modal-tab-btn px-4 py-2.5 text-sm font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-800 transition">
+                        <i class="fa-regular fa-file-lines mr-1.5"></i>영문 Resume 샘플 보기
+                    </button>
+                    <button onclick="switchModalTab('sample-email')" id="mtab-sample-email" class="modal-tab-btn px-4 py-2.5 text-sm font-bold text-slate-500 border-b-2 border-transparent hover:text-slate-800 transition">
+                        <i class="fa-regular fa-envelope mr-1.5"></i>Cover Letter Email 샘플 보기
+                    </button>
+                </div>
+
+                <!-- Modal View 1: Interactive Student Editor -->
+                <div id="mcontent-editor" class="space-y-6">
+                    <!-- Student Info Inputs -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Student Name (영어 이름/학번)</label>
+                            <input type="text" id="student-name" placeholder="e.g., Minsoo Kim (Grade 2, Class 3)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-sky-400 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Applying Position (지원 직무)</label>
+                            <input type="text" id="student-position" class="w-full bg-slate-100 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-sky-800" readonly>
+                        </div>
+                    </div>
+
+                    <!-- English Resume Section -->
+                    <div class="border border-slate-200 rounded-2xl p-4 bg-white shadow-xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center text-xs font-bold">1</span>
+                                Resume Objective & Skills (지원 동기 및 역량)
+                            </h4>
+                            <button onclick="autoFillResumeTemplate()" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold px-2.5 py-1 rounded-lg border border-sky-200 transition">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>샘플 문장 불러오기
+                            </button>
+                        </div>
+                        <textarea id="resume-text" rows="4" placeholder="Write your career objective and key strengths in English..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-sm focus:bg-white focus:ring-2 focus:ring-sky-400 focus:outline-none custom-scrollbar font-mono"></textarea>
+                    </div>
+
+                    <!-- English Cover Letter Email Section -->
+                    <div class="border border-slate-200 rounded-2xl p-4 bg-white shadow-xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center text-xs font-bold">2</span>
+                                Job Application Email Draft (이력서 첨부 이메일 작성)
+                            </h4>
+                            <button onclick="autoFillEmailTemplate()" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold px-2.5 py-1 rounded-lg border border-sky-200 transition">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>이메일 양식 불러오기
+                            </button>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="w-16 text-slate-500 font-bold">Subject:</span>
+                                <input type="text" id="email-subject" class="flex-1 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-sky-500">
+                            </div>
+                            <textarea id="email-text" rows="6" placeholder="Dear Hiring Manager..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-sm focus:bg-white focus:ring-2 focus:ring-sky-400 focus:outline-none custom-scrollbar font-mono"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal View 2: Resume Sample -->
+                <div id="mcontent-sample-resume" class="hidden space-y-4">
+                    <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto shadow-inner">
+                        <pre id="sample-resume-code" class="whitespace-pre-wrap"></pre>
+                    </div>
+                    <div class="flex justify-end">
+                        <button onclick="copyToClipboard('sample-resume-code')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>샘플 전체 복사</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modal View 3: Email Sample -->
+                <div id="mcontent-sample-email" class="hidden space-y-4">
+                    <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto shadow-inner">
+                        <pre id="sample-email-code" class="whitespace-pre-wrap"></pre>
+                    </div>
+                    <div class="flex justify-end">
+                        <button onclick="copyToClipboard('sample-email-code')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>샘플 전체 복사</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer Controls -->
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 sticky bottom-0">
+                <button onclick="closeResumeModal()" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-800 transition">
+                    닫기
+                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="copyStudentWork()" class="bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl border border-sky-300 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-copy"></i>
+                        <span>작성 내용 전체 복사</span>
+                    </button>
+                    <button onclick="submitStudentWork()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold px-5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-md shadow-sky-200">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>이력서 프로젝트 제출 완료!</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bookmarks Drawer Modal -->
+    <div id="bookmark-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden flex justify-end">
+        <div class="bg-white w-full max-w-md h-full shadow-2xl p-6 flex flex-col">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-4">
+                <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-bookmark text-sky-600"></i>
+                    <span>나의 관심 직업 목록</span>
+                </h3>
+                <button onclick="toggleMyBucketModal()" class="text-slate-400 hover:text-slate-700 text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="bookmark-list" class="flex-grow overflow-y-auto space-y-3 custom-scrollbar">
+                <!-- Dynamically populated bookmarks -->
+            </div>
+            <div class="pt-4 border-t border-slate-200">
+                <button onclick="clearBookmarks()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl transition">
+                    관심 목록 전체 삭제
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Toast Message Container -->
+    <div id="toast-message" class="fixed bottom-6 right-6 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl z-50 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-sky-400 text-base"></i>
+        <span id="toast-text">메시지</span>
+    </div>
+
+    <script>
+        // Comprehensive CareerNet Job Database Generator with Korean & English metadata for High School English Class
+        const jobCategories = ["경영·사무", "연구직·공학", "교육·법률", "보건·의료", "예술·디자인", "미용·숙박", "영업·판매", "건설·채굴", "설치·정비", "농림어업"];
+        const jobThemes = ["AI/로봇", "IT/SW", "게임", "공학", "교육", "금융", "동물", "디자인", "미용/패션", "방송", "법/수사", "사회복지", "스포츠", "여행", "영화/드라마", "우주/항공", "음식", "음악", "의료/바이오", "환경/생태"];
+        const jobAptitudes = ["신체·운동능력", "손재능", "공간지각력", "음악능력", "창의력", "언어능력", "수리·논리력", "자기성찰능력", "대인관계능력", "자연친화력", "예술시각능력"];
+        
+        // Featured Core Jobs Seed Data
+        const coreJobsSeed = [
+            {
+                id: 1,
+                title: "지능형 로봇개발자",
+                titleEng: "AI Robotics Developer",
+                salary: "5천만원 ↑",
+                salaryVal: 5000,
+                wlb: "보통이상",
+                social: "좋음",
+                desc: "지능형 로봇개발자는 로봇이 인간과 유사하게 사고하고, 의사결정을 하도록 인공지능 알고리즘을 개발합니다.",
+                descEng: "Develops artificial intelligence algorithms enabling robots to think and make decisions similarly to humans.",
+                views: "8.9만",
+                likes: 233,
+                theme: "AI/로봇",
+                aptitude: "수리·논리력",
+                category: "연구직·공학",
+                isBest: true,
+                verbs: ["Develop", "Design", "Program", "Analyze", "Optimize"],
+                skills: ["Python", "C++", "ROS", "Machine Learning", "Neural Networks"]
+            },
+            {
+                id: 2,
+                title: "우주전파예보관",
+                titleEng: "Space Weather Forecaster",
+                salary: "5천만원 ↑",
+                salaryVal: 5200,
+                wlb: "좋음",
+                social: "매우좋음",
+                desc: "우주전파 예보관은 우주 전파환경을 변화시키는 가장 중요한 요인인 태양활동을 관측하여 우주전파의 현황을 분석합니다.",
+                descEng: "Monitors solar activity influencing space radiation environments and analyzes real-time space weather conditions.",
+                views: "5.5만",
+                likes: 81,
+                theme: "우주/항공",
+                aptitude: "공간지각력",
+                category: "연구직·공학",
+                isBest: true,
+                verbs: ["Observe", "Analyze", "Forecast", "Monitor", "Evaluate"],
+                skills: ["Satellite Data Analysis", "Astrophysics", "Predictive Modeling", "Meteorology"]
+            },
+            {
+                id: 3,
+                title: "디지털 헬스케어 기기 개발자",
+                titleEng: "Digital Healthcare Device Developer",
+                salary: "5천만원 ↑",
+                salaryVal: 4800,
+                wlb: "보통이상",
+                social: "매우좋음",
+                desc: "디지털 헬스케어 기기 개발자는 디지털 헬스케어 서비스에 사용되는 액세서리나 웨어러블기기(건강측정기, 활동량계 등)를 설계합니다.",
+                descEng: "Designs wearable health devices and smart diagnostic tools for modern digital healthcare platforms.",
+                views: "3.8만",
+                likes: 30,
+                theme: "의료/바이오",
+                aptitude: "창의력",
+                category: "보건·의료",
+                isBest: true,
+                verbs: ["Engineer", "Prototype", "Test", "Integrate", "Innovate"],
+                skills: ["Biomedical Engineering", "IoT Sensor Design", "Medical Device Compliance"]
+            },
+            {
+                id: 4,
+                title: "신소재 개발 연구원",
+                titleEng: "Advanced Materials Research Scientist",
+                salary: "5천만원 ↑",
+                salaryVal: 5100,
+                wlb: "보통미만",
+                social: "보통이상",
+                desc: "신소재 개발 연구원은 금속, 고분자, 세라믹, 복합소재 등 다양한 신소재를 설계하고, 실험을 통해 새로운 특성을 개발합니다.",
+                descEng: "Conducts experiments on metals, polymers, and ceramics to synthesize innovative materials with unique properties.",
+                views: "3만",
+                likes: 41,
+                theme: "공학",
+                aptitude: "수리·논리력",
+                category: "연구직·공학",
+                isBest: false,
+                verbs: ["Synthesize", "Investigate", "Formulate", "Test", "Research"],
+                skills: ["Material Characterization", "Chemical Analysis", "Nanotechnology", "Lab Safety"]
+            },
+            {
+                id: 5,
+                title: "인공지능 엔지니어",
+                titleEng: "AI Engineer",
+                salary: "5천만원 ↑",
+                salaryVal: 5500,
+                wlb: "보통미만",
+                social: "좋음",
+                desc: "인공지능 엔지니어는 기계 데이터를 기반으로 학습하여 인식, 추론, 판단, 분류, 예측할 수 있도록 최적의 학습 모델을 구축합니다.",
+                descEng: "Builds optimized deep learning models that recognize, infer, and predict complex data patterns.",
+                views: "5만",
+                likes: 57,
+                theme: "IT/SW",
+                aptitude: "수리·논리력",
+                category: "연구직·공학",
+                isBest: true,
+                verbs: ["Train", "Deploy", "Architect", "Refine", "Implement"],
+                skills: ["PyTorch", "TensorFlow", "Deep Learning", "Data Pipeline", "NLP"]
+            },
+            {
+                id: 6,
+                title: "데이터 라벨러",
+                titleEng: "Data Annotator & Labeler",
+                salary: "3천만원 ↑",
+                salaryVal: 3200,
+                wlb: "좋음",
+                social: "보통이상",
+                desc: "데이터 라벨러는 인공지능이 학습 데이터를 쉽게 인식할 수 있도록 데이터에 라벨(정보 표식)을 입력합니다.",
+                descEng: "Tags and annotates raw data such as images and text for artificial intelligence machine learning training.",
+                views: "1.6만",
+                likes: 10,
+                theme: "IT/SW",
+                aptitude: "손재능",
+                category: "경영·사무",
+                isBest: false,
+                verbs: ["Annotate", "Tag", "Verify", "Classify", "Organize"],
+                skills: ["Data Quality Control", "Computer Vision Tagging", "Detail Orientation"]
+            },
+            {
+                id: 7,
+                title: "게임 기획자",
+                titleEng: "Video Game Designer",
+                salary: "4천만원 ↑",
+                salaryVal: 4200,
+                wlb: "보통이상",
+                social: "좋음",
+                desc: "게임 기획자는 신규 게임의 세계관, 규칙, 캐릭터 및 시스템 메커니즘을 총괄 설계합니다.",
+                descEng: "Designs game rules, storyline, character stats, and player engagement mechanics.",
+                views: "4.2만",
+                likes: 120,
+                theme: "게임",
+                aptitude: "창의력",
+                category: "예술·디자인",
+                isBest: true,
+                verbs: ["Conceptualize", "Draft", "Balance", "Document", "Coordinate"],
+                skills: ["Game Economics", "Storyboarding", "Unity/Unreal Basics", "Level Design"]
+            },
+            {
+                id: 8,
+                title: "초등/중등 영어교사",
+                titleEng: "English Language Teacher",
+                salary: "4천만원 ↑",
+                salaryVal: 4500,
+                wlb: "매우좋음",
+                social: "매우좋음",
+                desc: "학생들의 영어 커뮤니케이션 능력과 세계 문화 이해력을 높이기 위해 수업을 계획하고 지도합니다.",
+                descEng: "Plans and delivers engaging English curriculum to improve students' communication and global literacy.",
+                views: "6.1만",
+                likes: 195,
+                theme: "교육",
+                aptitude: "언어능력",
+                category: "교육·법률",
+                isBest: true,
+                verbs: ["Teach", "Instruct", "Evaluate", "Encourage", "Guide"],
+                skills: ["Pedagological Skills", "Classroom Management", "Curriculum Design", "TESOL/TEFL"]
+            },
+            {
+                id: 9,
+                title: "환경 생태 연구원",
+                titleEng: "Environmental Ecologist",
+                salary: "4천만원 ↑",
+                salaryVal: 4100,
+                wlb: "좋음",
+                social: "매우좋음",
+                desc: "자연 생태계 보전 및 기후변화 대응을 위해 동식물 서식 환경을 조사하고 연구합니다.",
+                descEng: "Researches ecosystems and climate impact to preserve biodiversity and natural habitats.",
+                views: "2.4만",
+                likes: 45,
+                theme: "환경/생태",
+                aptitude: "자연친화력",
+                category: "연구직·공학",
+                isBest: false,
+                verbs: ["Assess", "Conserve", "Sample", "Document", "Protect"],
+                skills: ["Ecology Fieldwork", "GIS Mapping", "Environmental Policy", "Data Analysis"]
+            }
+        ];
+
+        // Generate full list up to 552 Jobs to match CareerNet exact catalog count
+        const allJobs = [...coreJobsSeed];
+        
+        const jobPrefixes = ["스마트", "글로벌", "디지털", "친환경", "미래형", "차세대", "융합", "크리에이티브", "전문", "수석"];
+        const jobSuffixes = ["전문가", "개발자", "디자이너", "매니저", "컨설턴트", "연구원", "엔지니어", "분석가", "기획자", "코디네이터"];
+        const jobPrefixesEng = ["Smart", "Global", "Digital", "Eco-friendly", "Next-Gen", "Creative", "Senior", "Chief"];
+        const jobSuffixesEng = ["Specialist", "Developer", "Designer", "Manager", "Consultant", "Researcher", "Engineer", "Analyst"];
+
+        for (let i = 10; i <= 552; i++) {
+            const pIdx = i % jobPrefixes.length;
+            const sIdx = (i * 3) % jobSuffixes.length;
+            const catIdx = i % jobCategories.length;
+            const themeIdx = i % jobThemes.length;
+            const aptIdx = i % jobAptitudes.length;
+
+            const title = `${jobPrefixes[pIdx]} ${jobThemes[themeIdx]} ${jobSuffixes[sIdx]} (${i})`;
+            const titleEng = `${jobPrefixesEng[pIdx % jobPrefixesEng.length]} ${jobThemes[themeIdx]} ${jobSuffixesEng[sIdx % jobSuffixesEng.length]}`;
+            
+            const salVal = 2800 + ((i * 137) % 3500);
+            let salStr = "3천만원 미만";
+            if(salVal >= 5000) salStr = "5천만원 ↑";
+            else if(salVal >= 4000) salStr = "4천만원 ↑";
+            else if(salVal >= 3000) salStr = "3천만원 ↑";
+
+            const wlbOptions = ["보통미만", "보통이상", "좋음", "매우좋음"];
+            const socialOptions = ["보통미만", "보통이상", "좋음", "매우좋음"];
+
+            allJobs.push({
+                id: i,
+                title: title,
+                titleEng: titleEng,
+                salary: salStr,
+                salaryVal: salVal,
+                wlb: wlbOptions[i % 4],
+                social: socialOptions[(i * 2) % 4],
+                desc: `${jobThemes[themeIdx]} 분야에서 첨단 지식과 기술을 바탕으로 혁신적인 솔루션을 기획하고 실행합니다.`,
+                descEng: `Plans and executes innovative solutions utilizing cutting-edge skills in the field of ${jobThemes[themeIdx]}.`,
+                views: `${((i * 19) % 90 + 1) / 10}만`,
+                likes: (i * 11) % 300,
+                theme: jobThemes[themeIdx],
+                aptitude: jobAptitudes[aptIdx],
+                category: jobCategories[catIdx],
+                isBest: i % 15 === 0,
+                verbs: ["Manage", "Analyze", "Create", "Coordinate", "Execute"],
+                skills: [`${jobThemes[themeIdx]} Proficiency`, "Problem Solving", "Team Collaboration"]
+            });
+        }
+
+        let filteredJobs = [...allJobs];
+        let currentPage = 1;
+        let itemsPerPage = 9;
+        let currentViewMode = 'grid';
+        let currentSort = 'latest';
+        let bookmarkedJobIds = new Set();
+        let selectedJobForResume = null;
+
+        let activeFilters = {
+            searchScope: 'all',
+            keyword: '',
+            theme: null,
+            aptitude: null,
+            category: null,
+            salary: 'all',
+            wlb: 'all',
+            social: 'all',
+            onlyBest: false
+        };
+
+        window.onload = function() {
+            renderJobCards();
+            updateBookmarkBadge();
+        };
+
+        function toggleDetailSearch() {
+            const panel = document.getElementById('detail-search-panel');
+            const icon = document.getElementById('detail-toggle-icon');
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                panel.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        function switchDetailTab(tabName) {
+            document.querySelectorAll('.detail-tab-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('text-slate-500');
+            });
+            document.getElementById(`tab-${tabName}`).classList.add('active-tab');
+
+            document.querySelectorAll('.detail-content-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+        }
+
+        function toggleThemeFilter(themeName) {
+            activeFilters.theme = activeFilters.theme === themeName ? null : themeName;
+            document.querySelectorAll('.theme-chip').forEach(chip => {
+                if(chip.innerText.includes(themeName) && activeFilters.theme === themeName) {
+                    chip.classList.add('filter-btn-selected');
+                } else {
+                    chip.classList.remove('filter-btn-selected');
+                }
+            });
+            executeSearch();
+        }
+
+        function toggleAptitudeFilter(aptName) {
+            activeFilters.aptitude = activeFilters.aptitude === aptName ? null : aptName;
+            document.querySelectorAll('.aptitude-chip').forEach(chip => {
+                if(chip.innerText.includes(aptName) && activeFilters.aptitude === aptName) {
+                    chip.classList.add('filter-btn-selected');
+                } else {
+                    chip.classList.remove('filter-btn-selected');
+                }
+            });
+            executeSearch();
+        }
+
+        function toggleCategoryFilter(catName) {
+            activeFilters.category = activeFilters.category === catName ? null : catName;
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                if(chip.innerText.includes(catName) && activeFilters.category === catName) {
+                    chip.classList.add('filter-btn-selected');
+                } else {
+                    chip.classList.remove('filter-btn-selected');
+                }
+            });
+            executeSearch();
+        }
+
+        function updateConditionFilter() {
+            const salRadio = document.querySelector('input[name="salary"]:checked');
+            const wlbRadio = document.querySelector('input[name="wlb"]:checked');
+            const socialRadio = document.querySelector('input[name="social"]:checked');
+
+            activeFilters.salary = salRadio ? salRadio.value : 'all';
+            activeFilters.wlb = wlbRadio ? wlbRadio.value : 'all';
+            activeFilters.social = socialRadio ? socialRadio.value : 'all';
+
+            executeSearch();
+        }
+
+        function setBestFilter() {
+            activeFilters.onlyBest = !activeFilters.onlyBest;
+            showToast(activeFilters.onlyBest ? "★ 인기직업 BEST 필터 적용" : "전체 직업 보기");
+            executeSearch();
+        }
+
+        function resetAllFilters() {
+            activeFilters = {
+                searchScope: 'all',
+                keyword: '',
+                theme: null,
+                aptitude: null,
+                category: null,
+                salary: 'all',
+                wlb: 'all',
+                social: 'all',
+                onlyBest: false
+            };
+
+            document.getElementById('search-keyword').value = '';
+            document.querySelectorAll('.filter-btn-selected').forEach(el => el.classList.remove('filter-btn-selected'));
+            
+            const defaultRadios = document.querySelectorAll('input[value="all"]');
+            defaultRadios.forEach(r => r.checked = true);
+
+            executeSearch();
+            showToast("검색 조건이 초기화되었습니다.");
+        }
+
+        function executeSearch() {
+            const scope = document.getElementById('search-scope').value;
+            const keyword = document.getElementById('search-keyword').value.trim().toLowerCase();
+
+            activeFilters.searchScope = scope;
+            activeFilters.keyword = keyword;
+
+            filteredJobs = allJobs.filter(job => {
+                if (keyword) {
+                    if (scope === 'name' && !job.title.toLowerCase().includes(keyword)) return false;
+                    if (scope === 'eng' && !job.titleEng.toLowerCase().includes(keyword)) return false;
+                    if (scope === 'desc' && !job.desc.toLowerCase().includes(keyword)) return false;
+                    if (scope === 'all') {
+                        const matchName = job.title.toLowerCase().includes(keyword);
+                        const matchEng = job.titleEng.toLowerCase().includes(keyword);
+                        const matchDesc = job.desc.toLowerCase().includes(keyword);
+                        if (!matchName && !matchEng && !matchDesc) return false;
+                    }
+                }
+
+                if (activeFilters.theme && job.theme !== activeFilters.theme) return false;
+                if (activeFilters.aptitude && job.aptitude !== activeFilters.aptitude) return false;
+                if (activeFilters.category && !job.category.includes(activeFilters.category.substring(0,2))) return false;
+
+                if (activeFilters.salary !== 'all') {
+                    if (activeFilters.salary === '3000미만' && job.salaryVal >= 3000) return false;
+                    if (activeFilters.salary === '3000이상' && job.salaryVal < 3000) return false;
+                    if (activeFilters.salary === '4000이상' && job.salaryVal < 4000) return false;
+                    if (activeFilters.salary === '5000이상' && job.salaryVal < 5000) return false;
+                }
+
+                if (activeFilters.wlb !== 'all' && job.wlb !== activeFilters.wlb) return false;
+                if (activeFilters.social !== 'all' && job.social !== activeFilters.social) return false;
+                if (activeFilters.onlyBest && !job.isBest) return false;
+
+                return true;
+            });
+
+            currentPage = 1;
+            applySorting();
+        }
+
+        function applySorting() {
+            const sortVal = document.getElementById('sort-order').value;
+            currentSort = sortVal;
+
+            if (sortVal === 'views') {
+                filteredJobs.sort((a, b) => parseFloat(b.views) - parseFloat(a.views));
+            } else if (sortVal === 'likes') {
+                filteredJobs.sort((a, b) => b.likes - a.likes);
+            } else if (sortVal === 'salary') {
+                filteredJobs.sort((a, b) => b.salaryVal - a.salaryVal);
+            } else {
+                filteredJobs.sort((a, b) => a.id - b.id);
+            }
+
+            renderJobCards();
+        }
+
+        function changeItemsPerPage() {
+            itemsPerPage = parseInt(document.getElementById('items-per-page').value);
+            currentPage = 1;
+            renderJobCards();
+        }
+
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            document.getElementById('view-btn-grid').className = mode === 'grid' ? 'p-1.5 px-2 bg-sky-100 text-sky-700 font-bold transition' : 'p-1.5 px-2 text-slate-400 hover:text-slate-700 transition';
+            document.getElementById('view-btn-list').className = mode === 'list' ? 'p-1.5 px-2 bg-sky-100 text-sky-700 font-bold transition' : 'p-1.5 px-2 text-slate-400 hover:text-slate-700 transition';
+            renderJobCards();
+        }
+
+        function renderJobCards() {
+            const container = document.getElementById('job-cards-container');
+            const totalCountEl = document.getElementById('total-jobs-count');
+            const filterBadge = document.getElementById('active-filter-badge');
+
+            totalCountEl.innerText = filteredJobs.length;
+
+            const isFilterActive = activeFilters.keyword || activeFilters.theme || activeFilters.aptitude || activeFilters.category || activeFilters.salary !== 'all' || activeFilters.onlyBest;
+            filterBadge.style.display = isFilterActive ? 'inline-block' : 'none';
+
+            if (filteredJobs.length === 0) {
+                container.className = "w-full col-span-full py-16 text-center bg-white rounded-3xl border border-dashed border-sky-200";
+                container.innerHTML = `
+                    <div class="max-w-md mx-auto space-y-3">
+                        <i class="fa-solid fa-magnifying-glass text-4xl text-sky-300"></i>
+                        <h3 class="text-lg font-bold text-slate-700">검색 조건에 맞는 직업이 없습니다.</h3>
+                        <p class="text-xs text-slate-500">다른 검색어나 카테고리 필터를 선택해 보세요.</p>
+                        <button onclick="resetAllFilters()" class="mt-2 bg-sky-600 text-white text-xs font-bold px-4 py-2 rounded-xl">전체 목록 보기</button>
+                    </div>
+                `;
+                document.getElementById('pagination-wrapper').innerHTML = '';
+                return;
+            }
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const paginatedJobs = filteredJobs.slice(startIndex, startIndex + itemsPerPage);
+
+            if (currentViewMode === 'grid') {
+                container.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6";
+                container.innerHTML = paginatedJobs.map(job => createJobCardHTML(job)).join('');
+            } else {
+                container.className = "space-y-4";
+                container.innerHTML = paginatedJobs.map(job => createJobListHTML(job)).join('');
+            }
+
+            renderPagination();
+        }
+
+        function createJobCardHTML(job) {
+            const isBookmarked = bookmarkedJobIds.has(job.id);
+            const svgImages = [
+                `<svg class="w-20 h-20 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6v6l4 2"/></svg>`,
+                `<svg class="w-20 h-20 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`,
+                `<svg class="w-20 h-20 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>`
+            ];
+            const randomSvg = svgImages[job.id % svgImages.length];
+
+            return `
+                <div class="bg-white rounded-2xl border border-sky-100 shadow-sm hover:shadow-md hover:border-sky-300 transition duration-200 overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="p-5 pb-3">
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800 group-hover:text-sky-600 transition flex items-center gap-1.5">
+                                        <span>${job.title}</span>
+                                        ${job.isBest ? '<span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-1.5 py-0.2 rounded">BEST</span>' : ''}
+                                    </h3>
+                                    <div class="text-xs text-sky-700 font-medium font-mono">${job.titleEng}</div>
+                                </div>
+                                <div class="flex items-center gap-1 text-xs">
+                                    <button onclick="toggleBookmark(${job.id})" class="text-slate-400 hover:text-amber-500 p-1 border border-slate-200 rounded-md transition ${isBookmarked ? 'text-amber-500 border-amber-300 bg-amber-50' : ''}">
+                                        <i class="${isBookmarked ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-12 gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-100 my-3">
+                                <div class="col-span-6 bg-sky-100/60 rounded-lg h-28 flex items-center justify-center relative overflow-hidden">
+                                    ${randomSvg}
+                                    <div class="absolute bottom-1 right-1 bg-white/90 backdrop-blur px-1.5 py-0.5 rounded text-[10px] text-slate-600 font-semibold">
+                                        ${job.theme}
+                                    </div>
+                                </div>
+
+                                <div class="col-span-6 text-xs space-y-1.5">
+                                    <div class="flex flex-col">
+                                        <span class="text-[10px] text-slate-400 font-medium">평균연봉</span>
+                                        <span class="font-bold text-slate-800">${job.salary}</span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-[10px] text-slate-400 font-medium">일가정균형</span>
+                                        <span class="font-bold text-sky-700">${job.wlb}</span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-[10px] text-slate-400 font-medium">사회공헌</span>
+                                        <span class="font-bold text-sky-700">${job.social}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-3">
+                                ${job.desc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 py-3 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-3 text-slate-400">
+                            <span><i class="fa-regular fa-eye mr-1"></i>${job.views}</span>
+                            <span><i class="fa-regular fa-heart mr-1"></i>${job.likes}</span>
+                        </div>
+                        <button onclick="openResumeModal(${job.id})" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-3 py-1.5 rounded-lg transition text-xs flex items-center gap-1 shadow-xs">
+                            <i class="fa-solid fa-file-pen text-[11px]"></i>
+                            <span>이력서/이메일 작성</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createJobListHTML(job) {
+            const isBookmarked = bookmarkedJobIds.has(job.id);
+            return `
+                <div class="bg-white rounded-2xl border border-sky-100 p-4 shadow-xs hover:border-sky-300 transition flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded">${job.theme}</span>
+                            <span class="text-xs font-medium text-slate-400">${job.category}</span>
+                            ${job.isBest ? '<span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.2 rounded">BEST</span>' : ''}
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800">${job.title} <span class="text-xs text-slate-500 font-normal">(${job.titleEng})</span></h3>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-1">${job.desc}</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs">
+                        <div class="text-right hidden sm:block">
+                            <div class="font-bold text-slate-800">${job.salary}</div>
+                            <div class="text-slate-400 text-[11px]">WLB: ${job.wlb}</div>
+                        </div>
+                        <button onclick="toggleBookmark(${job.id})" class="text-slate-400 hover:text-amber-500 p-2 border border-slate-200 rounded-lg">
+                            <i class="${isBookmarked ? 'fa-solid text-amber-500' : 'fa-regular'} fa-bookmark"></i>
+                        </button>
+                        <button onclick="openResumeModal(${job.id})" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap">
+                            <i class="fa-solid fa-file-pen"></i>
+                            <span>이력서/이메일 작성</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPagination() {
+            const wrapper = document.getElementById('pagination-wrapper');
+            const totalPages = Math.ceil(filteredJobs.length / itemsPerPage);
+
+            if (totalPages <= 1) {
+                wrapper.innerHTML = '';
+                return;
+            }
+
+            let pagesHTML = '';
+            pagesHTML += `
+                <button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled class="opacity-40 cursor-not-allowed px-3 py-1.5 border border-slate-200 rounded-lg text-slate-400"' : 'class="px-3 py-1.5 border border-slate-200 hover:bg-sky-50 rounded-lg text-slate-700 font-medium transition"'}>
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            `;
+
+            const maxVisible = 5;
+            let start = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+            let end = Math.min(totalPages, start + maxVisible - 1);
+            if (end - start + 1 < maxVisible) {
+                start = Math.max(1, end - maxVisible + 1);
+            }
+
+            for (let p = start; p <= end; p++) {
+                if (p === currentPage) {
+                    pagesHTML += `<button class="px-3.5 py-1.5 bg-sky-600 text-white font-bold rounded-lg shadow-xs">${p}</button>`;
+                } else {
+                    pagesHTML += `<button onclick="changePage(${p})" class="px-3.5 py-1.5 border border-slate-200 hover:bg-sky-50 text-slate-700 font-medium rounded-lg transition">${p}</button>`;
+                }
+            }
+
+            pagesHTML += `
+                <button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled class="opacity-40 cursor-not-allowed px-3 py-1.5 border border-slate-200 rounded-lg text-slate-400"' : 'class="px-3 py-1.5 border border-slate-200 hover:bg-sky-50 rounded-lg text-slate-700 font-medium transition"'}>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            `;
+
+            wrapper.innerHTML = pagesHTML;
+        }
+
+        function changePage(p) {
+            const totalPages = Math.ceil(filteredJobs.length / itemsPerPage);
+            if (p < 1 || p > totalPages) return;
+            currentPage = p;
+            renderJobCards();
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+
+        function toggleBookmark(jobId) {
+            if (bookmarkedJobIds.has(jobId)) {
+                bookmarkedJobIds.delete(jobId);
+                showToast("관심 직업에서 삭제되었습니다.");
+            } else {
+                bookmarkedJobIds.add(jobId);
+                showToast("관심 직업에 추가되었습니다!");
+            }
+            updateBookmarkBadge();
+            renderJobCards();
+        }
+
+        function updateBookmarkBadge() {
+            document.getElementById('bookmark-count').innerText = bookmarkedJobIds.size;
+        }
+
+        function toggleMyBucketModal() {
+            const modal = document.getElementById('bookmark-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                renderBookmarkList();
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function renderBookmarkList() {
+            const listEl = document.getElementById('bookmark-list');
+            if (bookmarkedJobIds.size === 0) {
+                listEl.innerHTML = `<div class="text-center py-12 text-slate-400 text-xs">관심 직업이 비어있습니다.<br>북마크 버튼을 눌러 추가해보세요.</div>`;
+                return;
+            }
+
+            const bookmarkedJobs = allJobs.filter(j => bookmarkedJobIds.has(j.id));
+            listEl.innerHTML = bookmarkedJobs.map(job => `
+                <div class="p-3 bg-sky-50/60 border border-sky-100 rounded-xl flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-bold text-slate-800 text-sm">${job.title}</div>
+                        <div class="text-xs text-sky-700 font-mono">${job.titleEng}</div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button onclick="openResumeModal(${job.id}); toggleMyBucketModal();" class="text-xs bg-sky-600 text-white font-bold px-2.5 py-1 rounded-lg">작성</button>
+                        <button onclick="toggleBookmark(${job.id}); renderBookmarkList();" class="text-slate-400 hover:text-rose-500 p-1"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function clearBookmarks() {
+            bookmarkedJobIds.clear();
+            updateBookmarkBadge();
+            renderBookmarkList();
+            renderJobCards();
+            showToast("관심 목록이 모두 비워졌습니다.");
+        }
+
+        function openResumeModal(jobId) {
+            selectedJobForResume = allJobs.find(j => j.id === jobId);
+            if (!selectedJobForResume) return;
+
+            document.getElementById('modal-job-title').innerText = `${selectedJobForResume.title} (${selectedJobForResume.titleEng})`;
+            document.getElementById('modal-job-eng').innerText = selectedJobForResume.titleEng;
+            document.getElementById('modal-job-desc-eng').innerText = selectedJobForResume.descEng;
+            document.getElementById('student-position').value = selectedJobForResume.titleEng;
+
+            const verbsContainer = document.getElementById('modal-key-verbs');
+            const verbsList = selectedJobForResume.verbs || ["Develop", "Design", "Analyze", "Optimize"];
+            verbsContainer.innerHTML = verbsList.map(v => `<span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded font-mono">${v}</span>`).join('');
+
+            generateResumeSampleText();
+            generateEmailSampleText();
+
+            if(!document.getElementById('resume-text').value) {
+                autoFillResumeTemplate();
+            }
+            if(!document.getElementById('email-subject').value) {
+                autoFillEmailTemplate();
+            }
+
+            document.getElementById('resume-modal').classList.remove('hidden');
+        }
+
+        function closeResumeModal() {
+            document.getElementById('resume-modal').classList.add('hidden');
+        }
+
+        function switchModalTab(tabKey) {
+            document.querySelectorAll('.modal-tab-btn').forEach(btn => {
+                btn.classList.remove('border-sky-600', 'text-sky-600');
+                btn.classList.add('text-slate-500', 'border-transparent');
+            });
+            document.getElementById(`mtab-${tabKey}`).classList.remove('text-slate-500', 'border-transparent');
+            document.getElementById(`mtab-${tabKey}`).classList.add('border-sky-600', 'text-sky-600');
+
+            document.getElementById('mcontent-editor').classList.add('hidden');
+            document.getElementById('mcontent-sample-resume').classList.add('hidden');
+            document.getElementById('mcontent-sample-email').classList.add('hidden');
+
+            document.getElementById(`mcontent-${tabKey}`).classList.remove('hidden');
+        }
+
+        function generateResumeSampleText() {
+            if(!selectedJobForResume) return;
+            const job = selectedJobForResume;
+            const sampleText = 
+`==================================================
+RESUME SAMPLE: ${job.titleEng.toUpperCase()}
+==================================================
+
+NAME: Minsoo Kim
+EMAIL: minsoo.kim@highschool.edu
+PHONE: +82-10-1234-5678
+
+1. CAREER OBJECTIVE
+Enthusiastic high school student seeking to launch a career as a ${job.titleEng}. Passionate about technology, problem-solving, and contributing to innovative solutions in ${job.theme}.
+
+2. KEY SKILLS & COMPETENCIES
+- Core Focus: ${job.skills ? job.skills.join(', ') : 'Problem Solving, Team Collaboration'}
+- Technical: ${job.descEng}
+- Soft Skills: Critical Thinking, Communication, Attention to Detail
+
+3. EDUCATION
+Hankuk High School, Class of 2027
+- Relevant Subjects: English Communication, Physics, Computer Science, Mathematics
+- High School English Writing Project Participant`;
+
+            document.getElementById('sample-resume-code').innerText = sampleText;
+        }
+
+        function generateEmailSampleText() {
+            if(!selectedJobForResume) return;
+            const job = selectedJobForResume;
+            const sampleEmail = 
+`Subject: Job Application for ${job.titleEng} - Minsoo Kim
+
+Dear Hiring Manager,
+
+I am writing to express my strong interest in the ${job.titleEng} position at your esteemed company. 
+
+As a student with a keen passion for ${job.theme}, I have spent time developing my skills in ${job.skills ? job.skills.slice(0, 2).join(' and ') : 'problem solving'}. I am deeply fascinated by how ${job.title}s ${job.descEng.toLowerCase()}
+
+Attached to this email, you will find my resume detailing my academic background and key projects. I would welcome the opportunity to discuss how my enthusiasm and skills align with your team's goals.
+
+Thank you for your time and consideration.
+
+Sincerely,
+
+Minsoo Kim
+Hankuk High School
+minsoo.kim@highschool.edu`;
+
+            document.getElementById('sample-email-code').innerText = sampleEmail;
+        }
+
+        function autoFillResumeTemplate() {
+            if(!selectedJobForResume) return;
+            const job = selectedJobForResume;
+            document.getElementById('resume-text').value = 
+`[Objective] Motivated student aiming to become a professional ${job.titleEng}.
+[Key Strengths] ${job.skills ? job.skills.join(', ') : 'Creative thinking, Hardworking'}.
+[Projects] Completed High School English Resume Project and studied ${job.theme} fundamentals.`;
+        }
+
+        function autoFillEmailTemplate() {
+            if(!selectedJobForResume) return;
+            const job = selectedJobForResume;
+            document.getElementById('email-subject').value = `Application for ${job.titleEng} Position - [Student Name]`;
+            document.getElementById('email-text').value = 
+`Dear Hiring Manager,
+
+I am writing to apply for the position of ${job.titleEng}. I am eager to contribute my skills in ${job.theme} to your team.
+
+Please find my resume attached for your review. I look forward to hearing from you.
+
+Best regards,
+[Student Name]`;
+        }
+
+        function copyStudentWork() {
+            const name = document.getElementById('student-name').value || "Student";
+            const pos = document.getElementById('student-position').value;
+            const resume = document.getElementById('resume-text').value;
+            const emailSub = document.getElementById('email-subject').value;
+            const emailBody = document.getElementById('email-text').value;
+
+            const fullContent = 
+`[STUDENT ENGLISH PROJECT SUBMISSION]
+Student Name/Grade: ${name}
+Target Position: ${pos}
+
+=== 1. RESUME DRAFT ===
+${resume}
+
+=== 2. COVER LETTER EMAIL DRAFT ===
+Subject: ${emailSub}
+
+${emailBody}`;
+
+            copyTextToClipboard(fullContent);
+            showToast("작성한 이력서/이메일이 복사되었습니다!");
+        }
+
+        function submitStudentWork() {
+            const name = document.getElementById('student-name').value;
+            if(!name) {
+                alert("학생 이름(또는 학번)을 먼저 입력해 주세요!");
+                return;
+            }
+
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            showToast("🎉 축하합니다! 영어 이력서 프로젝트 작성이 완료되었습니다.");
+            setTimeout(() => {
+                closeResumeModal();
+            }, 2000);
+        }
+
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            copyTextToClipboard(text);
+            showToast("샘플 코드가 클립보드에 복사되었습니다.");
+        }
+
+        function copyTextToClipboard(text) {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const text = document.getElementById('toast-text');
+            text.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
